@@ -33,9 +33,9 @@ public class TokenController {
         if(authentication.isAuthenticated()) {
             RefreshToken refreshToken = refreshTokenService.createRefreshToken(authRequestDTO.getUsername());
             return new ResponseEntity<>(JwtResponseDTO.builder()
-                    .accessToken(jwtService.GenerateToken(authRequestDTO.getUsername())
+                    .accessToken(jwtService.GenerateToken(authRequestDTO.getUsername()))
                             .token(refreshToken.getToken())
-                            .build(),HttpStatus.OK));
+                            .build(),HttpStatus.OK);
         }
         else{
             return new ResponseEntity<>("Exception in User Service",HttpStatus.INTERNAL_SERVER_ERROR);
@@ -51,7 +51,7 @@ public class TokenController {
                     String accessToken = jwtService.GenerateToken(userInfo.getUsername());
                     return JwtResponseDTO.builder()
                             .accessToken(accessToken)
-                            .token(refreshTokenRequestDTO.getToken().build());
+                            .token(refreshTokenRequestDTO.getToken()).build();
                 }).orElseThrow(()-> new RuntimeException("Refresh Token is not in DB..!!"));
     }
 }
