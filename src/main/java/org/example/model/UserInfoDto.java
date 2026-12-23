@@ -1,10 +1,14 @@
 package org.example.model;
 
-import com.fasterxml.jackson.databind.PropertyNamingStrategy;
+import com.fasterxml.jackson.databind.PropertyNamingStrategies;
 import com.fasterxml.jackson.databind.annotation.JsonNaming;
+import lombok.Getter;
+import lombok.Setter;
 import org.example.entities.UserInfo;
 
-@JsonNaming(PropertyNamingStrategy.SnakeCaseStrategy.class)
+@Getter
+@Setter
+@JsonNaming(PropertyNamingStrategies.SnakeCaseStrategy.class)
 public class UserInfoDto extends UserInfo {
 
     private String userName;
@@ -15,3 +19,22 @@ public class UserInfoDto extends UserInfo {
 
     private Long phoneNumber;
 }
+
+
+//package org.example.model;
+//
+//import com.fasterxml.jackson.databind.PropertyNamingStrategy;
+//import com.fasterxml.jackson.databind.annotation.JsonNaming;
+//import org.example.entities.UserInfo;
+//
+//@JsonNaming(PropertyNamingStrategy.SnakeCaseStrategy.class)
+//public class UserInfoDto extends UserInfo {
+//
+//    private String userName;
+//
+//    private String email;
+//
+//    private String lastName;
+//
+//    private Long phoneNumber;
+//}
