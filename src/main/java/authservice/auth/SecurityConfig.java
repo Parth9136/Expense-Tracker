@@ -1,5 +1,5 @@
 
-package org.example.auth;
+package authservice.auth;
 
 import lombok.RequiredArgsConstructor;
 
@@ -17,7 +17,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
-import org.example.service.UserDetailsServiceImpl;
+import authservice.service.UserDetailsServiceImpl;
 
 @Configuration
 @EnableWebSecurity

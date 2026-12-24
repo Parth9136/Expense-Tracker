@@ -1,11 +1,11 @@
-package org.example.Controller;
+package authservice.Controller;
 
-import org.example.entities.RefreshToken;
-import org.example.model.UserInfoDto;
-import org.example.response.JwtResponseDTO;
-import org.example.service.JwtService;
-import org.example.service.RefreshTokenService;
-import org.example.service.UserDetailsServiceImpl;
+import authservice.entities.RefreshToken;
+import authservice.model.UserInfoDto;
+import authservice.response.JwtResponseDTO;
+import authservice.service.JwtService;
+import authservice.service.RefreshTokenService;
+import authservice.service.UserDetailsServiceImpl;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

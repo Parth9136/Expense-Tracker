@@ -1,4 +1,4 @@
-package org.example.auth;
+package authservice.auth;
 
 import io.jsonwebtoken.JwtException;
 import jakarta.servlet.FilterChain;
@@ -8,8 +8,8 @@ import jakarta.servlet.http.HttpServletResponse;
 
 import lombok.AllArgsConstructor;
 
-import org.example.service.JwtService;
-import org.example.service.UserDetailsServiceImpl;
+import authservice.service.JwtService;
+import authservice.service.UserDetailsServiceImpl;
 
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
