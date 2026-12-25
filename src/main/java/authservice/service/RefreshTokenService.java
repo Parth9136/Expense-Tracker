@@ -3,56 +3,50 @@ package authservice.service;
 import authservice.entities.RefreshToken;
 import authservice.entities.UserInfo;
 import authservice.repository.RefreshTokenRepository;
-import authservice.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
 import java.util.Optional;
 import java.util.UUID;
 
+/**
+ * Owns RefreshTokenRepository only. UserRepository is owned by AuthServiceImpl.
+ */
 @Service
 public class RefreshTokenService {
 
     private final RefreshTokenRepository refreshTokenRepository;
-    private final UserRepository userRepository;
     private final long refreshTokenExpirationMs;
 
     public RefreshTokenService(
             RefreshTokenRepository refreshTokenRepository,
-            UserRepository userRepository,
             @Value("${jwt.refresh-token-expiration-ms:600000}") long refreshTokenExpirationMs) {
         this.refreshTokenRepository = refreshTokenRepository;
-        this.userRepository = userRepository;
         this.refreshTokenExpirationMs = refreshTokenExpirationMs;
     }
 
-    public RefreshToken createRefreshToken(String username) {
-
-        UserInfo userInfoExtracted =
-                userRepository.findByUsername(username);
-
-        if (userInfoExtracted == null) {
-            throw new RuntimeException("User not found");
-        }
-
+    @Transactional
+    public RefreshToken createRefreshToken(UserInfo userInfo) {
         RefreshToken refreshToken = RefreshToken.builder()
-                .userInfo(userInfoExtracted)
+                .userInfo(userInfo)
                 .token(UUID.randomUUID().toString())
                 .expiryDate(Instant.now().plusMillis(refreshTokenExpirationMs))
                 .build();
-
         return refreshTokenRepository.save(refreshToken);
     }
 
+    @Transactional
     public RefreshToken verifyExpiration(RefreshToken token) {
-        if (token.getExpiryDate().compareTo(Instant.now()) < 0) {
+        if (token.getExpiryDate().isBefore(Instant.now())) {
             refreshTokenRepository.delete(token);
-            throw new RuntimeException(token.getToken() + " Refresh token is expired. Please make a new login!");
+            throw new IllegalStateException(token.getToken() + " refresh token expired; please log in again");
         }
         return token;
     }
 
+    @Transactional(readOnly = true)
     public Optional<RefreshToken> findByToken(String token) {
         return refreshTokenRepository.findByToken(token);
     }
