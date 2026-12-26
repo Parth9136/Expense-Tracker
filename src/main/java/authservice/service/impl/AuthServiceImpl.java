@@ -15,6 +15,9 @@ import authservice.service.AuthService;
 import authservice.service.CustomUserDetails;
 import authservice.service.JwtService;
 import authservice.service.RefreshTokenService;
+import org.springframework.context.annotation.Lazy;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
@@ -41,18 +44,21 @@ public class AuthServiceImpl implements AuthService, UserDetailsService {
     private final RefreshTokenService refreshTokenService;
     private final JwtService jwtService;
     private final UserEventPublisher userEventPublisher;
+    private final AuthenticationManager authenticationManager;
 
     public AuthServiceImpl(
             UserRepository userRepository,
             PasswordEncoder passwordEncoder,
             RefreshTokenService refreshTokenService,
             JwtService jwtService,
-            UserEventPublisher userEventPublisher) {
+            UserEventPublisher userEventPublisher,
+            @Lazy AuthenticationManager authenticationManager) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
         this.refreshTokenService = refreshTokenService;
         this.jwtService = jwtService;
         this.userEventPublisher = userEventPublisher;
+        this.authenticationManager = authenticationManager;
     }
 
     @Override
@@ -79,9 +85,12 @@ public class AuthServiceImpl implements AuthService, UserDetailsService {
 
     @Override
     public JwtResponseDTO login(AuthRequestDTO request) {
-        // Authentication is performed by Spring Security's AuthenticationManager
+        // Verify username + BCrypt password via Spring Security's AuthenticationManager
         // -> DaoAuthenticationProvider -> this class's loadUserByUsername().
-        // Reaching here means credentials were verified.
+        // Wrong credentials throw BadCredentialsException -> GlobalExceptionHandler returns 401.
+        authenticationManager.authenticate(
+                new UsernamePasswordAuthenticationToken(request.getUsername(), request.getPassword()));
+
         UserInfo user = userRepository.findByUsername(request.getUsername())
                 .orElseThrow(() -> new ResourceNotFoundException("User not found: " + request.getUsername()));
         RefreshToken refreshToken = refreshTokenService.createRefreshToken(user);
