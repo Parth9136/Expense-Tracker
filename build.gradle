@@ -1,3 +1,93 @@
+//
+//plugins {
+//    id 'java'
+//    id 'org.springframework.boot' version '3.5.7'
+//    id 'io.spring.dependency-management' version '1.1.7'
+//}
+//
+//group = 'org.example'
+//version = '1.0-SNAPSHOT'
+//
+//java {
+//    toolchain {
+//        languageVersion = JavaLanguageVersion.of(21)
+//    }
+//}
+//
+//repositories {
+//    mavenCentral()
+//}
+//
+//ext {
+//    set('springCloudVersion', "2025.0.0")
+//}
+//
+//dependencies {
+//
+//    // Spring Cloud BOM
+//    implementation platform(
+//            "org.springframework.cloud:spring-cloud-dependencies:${springCloudVersion}"
+//    )
+//
+//    // Spring Boot Actuator
+//    implementation 'org.springframework.boot:spring-boot-starter-actuator'
+//
+//    // Spring Boot Web
+//    implementation 'org.springframework.boot:spring-boot-starter-web'
+//
+//    // Spring Cloud Bootstrap
+//    implementation 'org.springframework.cloud:spring-cloud-starter-bootstrap'
+//
+//    // Spring Data JPA
+//    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+//
+//    // Spring Security
+//    implementation 'org.springframework.boot:spring-boot-starter-security'
+//
+//    // OAuth2 Resource Server
+//    implementation 'org.springframework.boot:spring-boot-starter-oauth2-resource-server'
+//
+//    // ModelMapper
+//    implementation 'org.modelmapper:modelmapper:3.2.2'
+//
+//    // Lombok
+//    compileOnly 'org.projectlombok:lombok'
+//    annotationProcessor 'org.projectlombok:lombok'
+//
+//    // Lombok for testing
+//    testCompileOnly 'org.projectlombok:lombok'
+//    testAnnotationProcessor 'org.projectlombok:lombok'
+//
+//    // MySQL Connector
+//    runtimeOnly 'com.mysql:mysql-connector-j'
+//
+//    // JWT
+//    implementation 'io.jsonwebtoken:jjwt-api:0.12.6'
+//    runtimeOnly 'io.jsonwebtoken:jjwt-impl:0.12.6'
+//    runtimeOnly 'io.jsonwebtoken:jjwt-jackson:0.12.6'
+//
+//    // Testing
+//    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+//
+//    // Spring Boot REST APIs
+//    implementation 'org.springframework.boot:spring-boot-starter-web'
+//
+//    // Spring Data JPA
+//    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+//
+//    // PostgreSQL Driver
+//    runtimeOnly 'org.postgresql:postgresql'
+//
+//    // Testing
+//    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+//
+//    implementation 'org.springframework.kafka:spring-kafka'
+//}
+//
+//tasks.named('test') {
+//    useJUnitPlatform()
+//}
+
 
 plugins {
     id 'java'
@@ -18,25 +108,10 @@ repositories {
     mavenCentral()
 }
 
-ext {
-    set('springCloudVersion', "2025.0.0")
-}
-
 dependencies {
 
-    // Spring Cloud BOM
-    implementation platform(
-            "org.springframework.cloud:spring-cloud-dependencies:${springCloudVersion}"
-    )
-
-    // Spring Boot Actuator
-    implementation 'org.springframework.boot:spring-boot-starter-actuator'
-
-    // Spring Boot Web
+    // Spring Boot Web (REST APIs)
     implementation 'org.springframework.boot:spring-boot-starter-web'
-
-    // Spring Cloud Bootstrap
-    implementation 'org.springframework.cloud:spring-cloud-starter-bootstrap'
 
     // Spring Data JPA
     implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
@@ -44,11 +119,14 @@ dependencies {
     // Spring Security
     implementation 'org.springframework.boot:spring-boot-starter-security'
 
-    // OAuth2 Resource Server
+    // OAuth2 Resource Server (if using Spring Security JWT support)
     implementation 'org.springframework.boot:spring-boot-starter-oauth2-resource-server'
 
-    // ModelMapper
-    implementation 'org.modelmapper:modelmapper:3.2.2'
+    // Kafka
+    implementation 'org.springframework.kafka:spring-kafka'
+
+    // PostgreSQL Driver
+    runtimeOnly 'org.postgresql:postgresql'
 
     // Lombok
     compileOnly 'org.projectlombok:lombok'
@@ -58,25 +136,16 @@ dependencies {
     testCompileOnly 'org.projectlombok:lombok'
     testAnnotationProcessor 'org.projectlombok:lombok'
 
-    // MySQL Connector
-    runtimeOnly 'com.mysql:mysql-connector-j'
+    // ModelMapper
+    implementation 'org.modelmapper:modelmapper:3.2.2'
 
     // JWT
     implementation 'io.jsonwebtoken:jjwt-api:0.12.6'
     runtimeOnly 'io.jsonwebtoken:jjwt-impl:0.12.6'
     runtimeOnly 'io.jsonwebtoken:jjwt-jackson:0.12.6'
 
-    // Testing
-    testImplementation 'org.springframework.boot:spring-boot-starter-test'
-
-    // Spring Boot REST APIs
-    implementation 'org.springframework.boot:spring-boot-starter-web'
-
-    // Spring Data JPA
-    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
-
-    // PostgreSQL Driver
-    runtimeOnly 'org.postgresql:postgresql'
+    // Validation (DTO validation: @NotBlank, @Email, etc.)
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
 
     // Testing
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
