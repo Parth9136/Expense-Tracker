@@ -1,0 +1,15 @@
+﻿# ---- build stage ----
+FROM gradle:8.14.3-jdk21 AS build
+WORKDIR /workspace
+COPY expenseService/build.gradle expenseService/settings.gradle ./
+COPY expenseService/gradle ./gradle
+COPY expenseService/src ./src
+# Use preinstalled Gradle 8.14.3 from the base image (no wrapper download needed)
+RUN gradle clean bootJar --no-daemon -x test
+
+# ---- run stage ----
+FROM eclipse-temurin:21-jre
+WORKDIR /app
+COPY --from=build /workspace/build/libs/*.jar /app/app.jar
+EXPOSE 9820
+ENTRYPOINT ["java","-jar","/app/app.jar"]
